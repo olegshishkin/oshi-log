@@ -75,7 +75,7 @@ log.Info("user login", "user_id", 42, "ip", "10.0.0.1")
 ```go
 level, err := log.ParseLevel("debug")
 if err != nil {
-	log.Fatal(err)
+	panic(err)
 }
 log.Init(level)
 ```
@@ -116,11 +116,12 @@ log.Info("request completed",
 
 ## Группы атрибутов
 
-Используйте `WithGroup` для именного группирования атрибутов — ключи автоматически получат префикс:
+Используйте `WithGroup` на `slog.Logger` для именного группирования атрибутов — ключи автоматически получат префикс:
 
 ```go
-logger := slog.New(log.NewHandler(slog.LevelInfo))
-reqLogger := logger.WithGroup("request").With("id", "abc-123")
+log.Init(slog.LevelInfo)
+
+reqLogger := slog.Default().WithGroup("request").With("id", "abc-123")
 reqLogger.Info("handling", "method", "GET")
 // 2026-11-30T20:05:17.770Z INFO handling. request.id: abc-123, request.method: GET
 ```
@@ -128,7 +129,7 @@ reqLogger.Info("handling", "method", "GET")
 Вложенные группы образуют составной префикс:
 
 ```go
-logger.WithGroup("request").WithGroup("ctx").With("span", "s1").Info("msg", "key", "val")
+slog.Default().WithGroup("request").WithGroup("ctx").With("span", "s1").Info("msg", "key", "val")
 // 2026-11-30T20:05:17.770Z INFO msg. request.ctx.span: s1, request.ctx.key: val
 ```
 
@@ -157,4 +158,4 @@ func main() {
 
 ## Лицензия
 
-MIT
+Apache 2.0
