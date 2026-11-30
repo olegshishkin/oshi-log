@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  Write in Russian, but:
+  - Keep technical terms like "API", "REST", "GraphQL" in English
+  - Code examples and file paths remain in English
+
+  Tech stack: Go
+
+rules:
+  proposal:
+    - Always include a "Non-goals" section
+  tasks:
+    - Break tasks into chunks of max 2 hours
+  validate:
+    - Never forget this step
+
+operations:
+  apply:
+    guidance:
+      - "Before declaring tasks complete, run `openspec validate` on the change (never forget this step)"
+  archive:
+    guidance:
+      - "Before archiving, run `openspec validate` on the change (never forget this step)"
